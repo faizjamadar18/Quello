@@ -9,7 +9,6 @@ node_modules/
 out/
 build/
 dist/
-# Generated Next.js type declarations and incremental TypeScript caches
 *.tsbuildinfo
 next-env.d.ts
 
