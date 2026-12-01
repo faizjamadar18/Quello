@@ -1,4 +1,3 @@
-# Exclude git metadata, secrets, toolchains, and local data from build contexts
 .git
 .github
 .vscode
