@@ -14,6 +14,5 @@ indent_size = 4
 [Makefile]
 indent_style = tab
 
-# Preserve intentional two-space trailing line breaks in Markdown files.
 [*.md]
 trim_trailing_whitespace = false
