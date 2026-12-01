@@ -6,14 +6,19 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  backend:
+  api:
+    name: API (Lint & Test)
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: backend
+        working-directory: apps/api
     env:
-      # Dummy values: the test suite mocks the DB layer and never dials out.
+      # Dummy values: the test suite mocks external clients and never dials out.
       MONGODB_URL: mongodb://localhost:27017
       DB_NAME: quello_test
       JWT_SECRET: ci-test-secret
@@ -28,28 +33,29 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: backend/requirements-dev.txt
+          cache-dependency-path: apps/api/requirements*.txt
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
-      - name: Lint (syntax + import errors)
+      - name: Lint (syntax & undefined names)
         run: flake8 app/ --select=F,E9
       - name: Test
         run: python -m pytest -q
 
-  frontend:
+  web:
+    name: Web (Lint & Typecheck)
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontend
+        working-directory: apps/web
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: "20"
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
         run: npm ci
       - name: Lint

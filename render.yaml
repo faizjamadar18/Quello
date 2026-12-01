@@ -1,14 +1,18 @@
 services:
   - type: web
-    name: docschat-api
+    name: quello-api
     runtime: python
+    rootDir: apps/api
     region: oregon
     plan: free
-    pythonVersion: 3.12.0
+    pythonVersion: "3.12.0"
     buildCommand: pip install --prefer-binary -r requirements.txt
     startCommand: bash start.sh
+    healthCheckPath: /health
     envVars:
       - key: MONGODB_URL
+        sync: false
+      - key: DB_NAME
         sync: false
       - key: JWT_SECRET
         generateValue: true
@@ -16,11 +20,11 @@ services:
         sync: false
       - key: GROQ_API_KEY
         sync: false
-      - key: CORS_ORIGINS
-        value: https://docschats.vercel.app,http://localhost:3000
+      - key: GOOGLE_CLIENT_ID
+        sync: false
       - key: QDRANT_URL
         sync: false
       - key: QDRANT_API_KEY
         sync: false
-      - key: DB_NAME
-        value: docschat
+      - key: CORS_ORIGINS
+        value: https://quello.dev,https://www.quello.dev,http://localhost:3000

@@ -1,20 +1,43 @@
-# Root .gitignore
-
-# Env files (never commit secrets)
+# Environments & Secrets (never commit)
 .env
-.env.local
+.env.*
+!.env.example
 
-# IDE / OS
+# Dependencies & Build Outputs
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Runtime Data
+uploads/
+vector_data/
+
+# IDEs & OS
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
 
-# Python / test noise (never commit local run metadata)
-__pycache__/
-.pytest_cache/
-
-# Local AI agent config (personal workflows stay out of the repo)
+# Local AI Agent Configuration (kept out of repository)
+AGENTS.md
+CLAUDE.md
 .agents/
+.claude/
 .aider*
 .cursor*
 .gemini/

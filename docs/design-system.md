@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: "Quello Ora Workspace"
-description: "Light-first RAG workspace design system. Single source of truth for all AI agents (Claude Code, Cursor, Codex, Copilot, Antigravity) and human contributors. Workspace app is LIGHT-ONLY. Marketing landing is DARK-ONLY. Never mix."
+description: "Light-first RAG workspace design system. Single source of truth for contributors to the Quello web app. Workspace app is LIGHT-ONLY. Marketing landing is DARK-ONLY. Never mix."
 colors:
   base: "#FBFBFD"
   surface: "#FFFFFF"
@@ -106,9 +106,8 @@ components:
 
 # Quello Design System
 
-> **Status:** canonical · **Version:** 1.0.0 · **Owner:** frontend / design-system
-> **Scope:** `frontend/src/**` · **Stack:** Next.js 16 App Router + Tailwind CSS v4 (`@theme` in `src/app/globals.css`) + React 19 + lucide-react
-> **Read order for agents:** `AGENTS.md` → `DESIGN.md` (this file) → `frontend/AGENTS.md` → component source.
+> **Status:** canonical · **Version:** 1.0.0 · **Owner:** web / design-system
+> **Scope:** `apps/web/src/**` · **Stack:** Next.js 16 App Router + Tailwind CSS v4 (`@theme` in `src/app/globals.css`) + React 19 + lucide-react
 > Tokens in front-matter are normative. Prose explains intent. When they conflict, tokens win.
 
 ## Overview
@@ -273,19 +272,19 @@ Scrim `fixed inset-0 bg-black/40 backdrop-blur-xs`; panel `bg-white rounded-2xl 
 
 ---
 
-## Appendix A — Agent Enforcement Contract (must-follow for Claude / Cursor / Codex / Copilot)
+## Appendix A — Enforcement Contract
 
-1. **Read this file before touching `frontend/src`.** Tokens first, then the Components recipe for what you are building.
+1. **Read this file before touching `apps/web/src`.** Tokens first, then the Components recipe for what you are building.
 2. **Theme gate:** if the file path contains `(workspace)`, `OraSidebar`, `Sidebar`, `studio`, `assets`, or `playground`, reject any surface-level class matching `bg-[#1e1e20]`, `bg-black` (except scrim `bg-black/30|40`), `text-zinc-*`, `bg-zinc-*`, `border-white/*`, `bg-white/*` translucency, or `dark:`. Allowed exceptions: `text-white` / `border-white/*` / `border-t-white` **only** inside solid dark controls (`bg-[#111113]`, `bg-black`, `bg-text-primary`, `bg-red-600`, `bg-[#83699e]`) for labels, icons, and spinners — e.g. `DeleteConfirmationModal` spinner.
 3. **Token gate:** new color/spacing/radius must come from front-matter or `globals.css @theme`. Raw hex/opacity outside the allow-list (`#111113`, `#83699e`, `#ECE8F4`, `#765D96`, scrim `bg-black/30|40`) requires updating both files in the same commit.
 4. **Component gate:** new dropdown/menu/modal/tooltip must start by copying the §Components recipe, not by inventing classes. Reuse `Sidebar`, `OraSidebar`, `UploadModal`, `DeleteConfirmationModal` — do not re-implement.
-5. **Verification gate (per `AGENTS.md` — never ask the user to QA):** after a UI change run `npx tsc --noEmit` in `frontend/` and a `grep` for banned classes in the touched scope; attach the result in the commit/PR description. Visual check via `npm run dev` + screenshot diff when touching floating layers.
+5. **Verification gate:** after a UI change run `npx tsc --noEmit` in `apps/web/` and a `grep` for banned classes in the touched scope. Visual check via `npm run dev` + screenshot diff when touching floating layers.
 6. **Landing isolation:** dark classes are allowed only in `src/app/page.tsx` and `src/components/landing/*`. Any PR touching those plus workspace files must call out both surfaces separately.
 
 Pre-commit quick-lint (PowerShell):
 
 ```powershell
-rg -n "bg-\[#1e1e20\]|text-zinc-|bg-zinc-|border-white/|dark:" frontend/src/app/\(workspace\) frontend/src/components/layout frontend/src/components/studio frontend/src/components/assets
+rg -n "bg-\[#1e1e20\]|text-zinc-|bg-zinc-|border-white/|dark:" apps/web/src/app/\(workspace\) apps/web/src/components/layout apps/web/src/components/studio apps/web/src/components/assets
 ```
 
 Empty output = pass. Non-empty = fail the commit.
@@ -294,13 +293,13 @@ Empty output = pass. Non-empty = fail the commit.
 
 | Concern | Path |
 |---|---|
-| Tokens | `frontend/src/app/globals.css` (`@theme`), this file front-matter |
-| Workspace shell | `frontend/src/components/layout/AppLayout.tsx`, `(workspace)/layout.tsx` |
-| Left nav + user menu | `frontend/src/components/layout/Sidebar.tsx` |
-| Right assistant + history dropdown | `frontend/src/components/layout/OraSidebar.tsx` (+ `OraSidebarDrawer.tsx` re-export) |
-| Playground hero + stream + mentions | `frontend/src/app/(workspace)/playground/page.tsx` |
-| Assets table + row menu | `frontend/src/app/(workspace)/assets/page.tsx` |
-| Studio editor + docs sidebar | `frontend/src/app/(workspace)/studio/page.tsx`, `src/components/studio/*` |
+| Tokens | `apps/web/src/app/globals.css` (`@theme`), this file front-matter |
+| Workspace shell | `apps/web/src/components/layout/AppLayout.tsx`, `(workspace)/layout.tsx` |
+| Left nav + user menu | `apps/web/src/components/layout/Sidebar.tsx` |
+| Right assistant + history dropdown | `apps/web/src/components/layout/OraSidebar.tsx` (+ `OraSidebarDrawer.tsx` re-export) |
+| Playground hero + stream + mentions | `apps/web/src/app/(workspace)/playground/page.tsx` |
+| Assets table + row menu | `apps/web/src/app/(workspace)/assets/page.tsx` |
+| Studio editor + docs sidebar | `apps/web/src/app/(workspace)/studio/page.tsx`, `src/components/studio/*` |
 | Modals | `src/components/assets/UploadModal.tsx`, `DeleteConfirmationModal.tsx`, `UploadBanner.tsx` |
 | Legacy dark (deprecated, do not copy) | `src/components/ChatPanel.tsx`, `ChatMessage.tsx`, `ModelSwitcher.tsx`, `UploadArea.tsx`, `SourcesSidebar.tsx` |
 | Dark landing (isolated) | `src/app/page.tsx`, `src/components/landing/*` |
