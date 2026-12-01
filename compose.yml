@@ -23,6 +23,7 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
 
+# Named volumes preserve local MongoDB and Qdrant indexes across container restarts.
 volumes:
   mongo_data:
   qdrant_data:
