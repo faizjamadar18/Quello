@@ -13,6 +13,7 @@ else
   PYTHON="python3"
 fi
 
+# Terminate both child server processes together on Ctrl-C or shell exit.
 cleanup() {
   trap - EXIT INT TERM
   kill 0 2>/dev/null || true
