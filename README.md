@@ -46,7 +46,6 @@ For full subsystem details, tenant isolation boundaries, and ingestion flow, see
 │   ├── ISSUE_TEMPLATE/         # Structured bug & feature issue forms
 │   ├── workflows/              # CI pipeline (API lint/test, Web lint/typecheck)
 │   ├── PULL_REQUEST_TEMPLATE.md
-│   ├── SECURITY.md
 │   └── dependabot.yml
 ├── apps/
 │   ├── api/                    # FastAPI application, RAG pipeline, MCP server, pytest suite
@@ -54,9 +53,23 @@ For full subsystem details, tenant isolation boundaries, and ingestion flow, see
 ├── docs/
 │   ├── architecture.md         # System topology and subsystem design
 │   └── design-system.md        # Canonical UI tokens and component contracts
-├── compose.yml                 # Local MongoDB & Qdrant backing services
+├── scripts/
+│   ├── check.ps1 / check.sh    # Local CI verification runners (Windows / Unix)
+│   └── dev.ps1 / dev.sh        # Concurrent API + Web dev runners
+├── .dockerignore
+├── .editorconfig
+├── .gitattributes
+├── .gitignore
+├── .nvmrc
+├── .python-version
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
 ├── Makefile                    # Unified local development & verification commands
 ├── README.md
+├── SECURITY.md
+├── compose.yml                 # Local MongoDB & Qdrant backing services
 └── render.yaml                 # Render deployment blueprint (apps/api)
 ```
 
@@ -139,7 +152,7 @@ Optional storage (`R2_*`), connectors (Notion, Google Drive, GitHub), email invi
 
 ## Testing & Quality Gates
 
-Run the full verification suite with `make check`, or run each service individually:
+Run the full verification suite with `.\scripts\check.ps1` (Windows), `./scripts/check.sh` (macOS/Linux), or `make check`, or run each service individually:
 
 ```bash
 # API (external services are mocked in tests)
@@ -170,7 +183,7 @@ GitHub Actions executes these gates automatically on pushes and pull requests to
 - **Authentication & Secrets:** Passwords are never stored. OAuth connector tokens and Vapi keys are encrypted at rest; MCP personal access keys (`dsk_...`) are stored as SHA-256 hashes and shown once at creation.
 - **MCP Endpoint:** Remote assistants connect over Streamable HTTP at `/mcp` using either OAuth discovery or a personal key. Both `workspace_search` and `document_fetch` are strictly read-only.
 
-See [.github/SECURITY.md](./.github/SECURITY.md) for vulnerability disclosure instructions.
+See [SECURITY.md](./SECURITY.md) for vulnerability disclosure instructions, and [CONTRIBUTING.md](./CONTRIBUTING.md) if you'd like to contribute.
 
 ---
 
