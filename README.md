@@ -5,7 +5,6 @@
 
 Quello is a multi-workspace RAG knowledge workspace for teams. Upload documents or connect external sources, organize them into shared team workspaces, and ask questions in natural language with streamed, passage-cited answers.
 
-Live application: [https://quello.dev](https://quello.dev)
 
 ---
 
