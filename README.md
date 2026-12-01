@@ -37,43 +37,6 @@ For full subsystem details, tenant isolation boundaries, and ingestion flow, see
 
 ---
 
-## Repository Structure
-
-```text
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/         # Structured bug & feature issue forms
-│   ├── workflows/              # CI pipeline (API lint/test, Web lint/typecheck)
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── dependabot.yml
-├── apps/
-│   ├── api/                    # FastAPI application, RAG pipeline, MCP server, pytest suite
-│   └── web/                    # Next.js 16 App Router application, Studio editor, UI
-├── docs/
-│   ├── architecture.md         # System topology and subsystem design
-│   └── design-system.md        # Canonical UI tokens and component contracts
-├── scripts/
-│   ├── check.ps1 / check.sh    # Local CI verification runners (Windows / Unix)
-│   └── dev.ps1 / dev.sh        # Concurrent API + Web dev runners
-├── .dockerignore
-├── .editorconfig
-├── .gitattributes
-├── .gitignore
-├── .nvmrc
-├── .python-version
-├── CHANGELOG.md
-├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md
-├── LICENSE
-├── Makefile                    # Unified local development & verification commands
-├── README.md
-├── SECURITY.md
-├── compose.yml                 # Local MongoDB & Qdrant backing services
-└── render.yaml                 # Render deployment blueprint (apps/api)
-```
-
----
-
 ## Technology Stack
 
 | Layer | Technology |
