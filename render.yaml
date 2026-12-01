@@ -8,7 +8,6 @@ services:
     pythonVersion: "3.12.0"
     buildCommand: pip install --prefer-binary -r requirements.txt
     startCommand: bash start.sh
-    # Liveness probe checks /health immediately while MongoDB initializes in background.
     healthCheckPath: /health
     envVars:
       - key: MONGODB_URL
