@@ -1,3 +1,4 @@
+# Enforce LF for shell scripts and source files across Windows and Unix hosts.
 * text=auto eol=lf
 
 *.sh text eol=lf
