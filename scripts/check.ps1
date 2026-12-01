@@ -1,4 +1,5 @@
 $ErrorActionPreference = "Stop"
+# Mirror the GitHub Actions CI gates locally in fail-fast order.
 
 $Root = Split-Path -Parent $PSScriptRoot
 $ApiDir = Join-Path $Root "apps\api"
