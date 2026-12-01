@@ -2,7 +2,6 @@
 
 API_DIR := apps/api
 WEB_DIR := apps/web
-# Prefer the project virtualenv interpreter across Unix and Windows Git Bash.
 API_PYTHON := $(shell if [ -x $(API_DIR)/venv/bin/python ]; then echo $(API_DIR)/venv/bin/python; elif [ -x $(API_DIR)/venv/Scripts/python.exe ]; then echo $(API_DIR)/venv/Scripts/python.exe; else echo python3; fi)
 
 .PHONY: help infra-up infra-down dev-api dev-web test lint typecheck check
