@@ -14,6 +14,7 @@ if (-not (Test-Path $Python)) {
 
 Write-Host "Starting Quello API (http://localhost:8000) and Web (http://localhost:3000)..." -ForegroundColor Cyan
 
+# Use python -m uvicorn directly so moved Windows venv shims remain functional.
 $ApiProc = Start-Process -FilePath $Python `
     -ArgumentList "-m", "uvicorn", "app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000" `
     -WorkingDirectory $ApiDir `
