@@ -1,7 +1,5 @@
 # Quello
 
-[![CI](https://github.com/faizjamadar18/Quello/actions/workflows/ci.yml/badge.svg)](https://github.com/faizjamadar18/Quello/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 Quello is a multi-workspace RAG knowledge workspace for teams. Upload documents or connect external sources, organize them into shared team workspaces, and ask questions in natural language with streamed, passage-cited answers.
 
